@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JyotishVeda – Vedic Astrology, Kundli, Numerology & Horoscope</title>
+  <meta name="description" content="Free Kundli, Daily Horoscope, Kundali Matching, Numerology, and Vedic Astrology readings. Get your personalized birth chart and predictions." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">🪔</span>
+        <span class="logo-text">JyotishVeda</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#free-kundli">Free Kundli</a>
+        <a href="#daily-horoscope">Daily Horoscope</a>
+        <a href="#kundali-matching">Kundali Matching</a>
+        <a href="#numerology">Numerology</a>
+        <a href="#vedic-astrology">Vedic Astrology</a>
+      </div>
+      <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="Toggle menu">☰</button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#home" onclick="toggleMobileNav()">Home</a>
+      <a href="#free-kundli" onclick="toggleMobileNav()">Free Kundli</a>
+      <a href="#daily-horoscope" onclick="toggleMobileNav()">Daily Horoscope</a>
+      <a href="#kundali-matching" onclick="toggleMobileNav()">Kundali Matching</a>
+      <a href="#numerology" onclick="toggleMobileNav()">Numerology</a>
+      <a href="#vedic-astrology" onclick="toggleMobileNav()">Vedic Astrology</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">✨ Ancient Vedic Wisdom</div>
+        <h1>Discover Your<br><span class="gradient-text">Cosmic Destiny</span></h1>
+        <p class="hero-desc">Get your free Kundli, daily horoscope, Kundali matching, numerology insights, and personalized Vedic astrology predictions — all in one place.</p>
+        <div class="hero-btns">
+          <a href="#free-kundli" class="btn-primary">🔮 Get Free Kundli</a>
+          <a href="#daily-horoscope" class="btn-secondary">📅 Today's Horoscope</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FREE KUNDLI SECTION
+  ══════════════════════════════════════════ -->
+  <section class="section" id="free-kundli">
+    <div class="container">
+      <div class="section-header">
+        <div class="ornament">❋ ❋ ❋</div>
+        <h2>Free Kundli / Birth Chart</h2>
+        <p>Enter your birth details to generate your complete Vedic Kundli with planetary positions, Dasha, and predictions</p>
+      </div>
+
+      <div class="kundli-form-card">
+        <form id="kundliForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Full Name</label>
+              <input type="text" id="k_name" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-field">
+              <label>Gender</label>
+              <select id="k_gender" required>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Date of Birth</label>
+              <input type="date" id="k_dob" required />
+            </div>
+            <div class="form-field">
+              <label>Time of Birth</label>
+              <input type="time" id="k_tob" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field full">
+              <label>Place of Birth</label>
+              <input type="text" id="k_pob" placeholder="Start typing city name..." required autocomplete="off" />
+              <div class="location-suggestions" id="locationSuggestions"></div>
+              <div class="location-detect">
+                <button type="button" class="btn-detect" onclick="detectLocation()">📍 Detect My Location</button>
+                <span class="location-coords" id="locationCoords"></span>
+              </div>
+            </div>
+          </div>
+          <div class="form-error" id="kundliError"></div>
+          <button type="submit" class="btn-submit">
+            <span id="kundliSubmitText">Generate My Kundli</span>
+            <span id="kundliLoader" class="loader" style="display:none"></span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Kundli Results -->
+      <div id="kundliResults" class="kundli-results" style="display:none">
+        <div class="results-header">
+          <h3 id="kundliResultTitle"></h3>
+          <p id="kundliResultSubtitle"></p>
+        </div>
+
+        <div class="kundli-tabs">
+          <button class="kundli-tab active" data-tab="basic">Basic</button>
+          <button class="kundli-tab" data-tab="kundli">Kundli</button>
+          <button class="kundli-tab" data-tab="kp">KP</button>
+          <button class="kundli-tab" data-tab="ashtakvarga">Ashtakvarga</button>
+          <button class="kundli-tab" data-tab="charts">Charts</button>
+          <button class="kundli-tab" data-tab="dasha">Dasha</button>
+          <button class="kundli-tab" data-tab="report">Report</button>
+        </div>
+
+        <div class="kundli-tab-content active" id="tab-basic">
+          <div id="basicContent"></div>
+        </div>
+
+        <div class="kundli-tab-content" id="tab-kundli">
+          <div class="chart-style-toggle">
+            <button class="chart-style-btn active" data-style="north">North Indian</button>
+            <button class="chart-style-btn" data-style="south">South Indian</button>
+          </div>
+          <div id="kundliChartSection"></div>
+        </div>
+
+        <div class="kundli-tab-content" id="tab-kp">
+          <div id="kpContent"></div>
+        </div>
+
+        <div class="kundli-tab-content" id="tab-ashtakvarga">
+          <div id="ashtakvargaContent"></div>
+        </div>
+
+        <div class="kundli-tab-content" id="tab-charts">
+          <div id="chartsContent"></div>
+        </div>
+
+        <div class="kundli-tab-content" id="tab-dasha">
+          <div id="dashaContent"></div>
+        </div>
+
+        <div class="kundli-tab-content" id="tab-report">
+          <div id="reportContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       DAILY HOROSCOPE
+  ══════════════════════════════════════════ -->
+  <section class="section section-alt" id="daily-horoscope">
+    <div class="container">
+      <div class="section-header">
+        <div class="ornament">❋ ❋ ❋</div>
+        <h2>Daily Horoscope</h2>
+        <p>Select your zodiac sign to read today's prediction</p>
+      </div>
+
+      <div class="zodiac-grid" id="zodiacGrid"></div>
+
+      <div id="horoscopeDetail" class="horoscope-detail" style="display:none">
+        <button class="btn-back" onclick="closeHoroscope()">← Back to all signs</button>
+        <div id="horoscopeContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       KUNDALI MATCHING
+  ══════════════════════════════════════════ -->
+  <section class="section" id="kundali-matching">
+    <div class="container">
+      <div class="section-header">
+        <div class="ornament">❋ ❋ ❋</div>
+        <h2>Kundali Matching (Gun Milan)</h2>
+        <p>Check compatibility between two birth charts for marriage</p>
+      </div>
+
+      <div class="matching-form-card">
+        <form id="matchingForm">
+          <div class="matching-grid">
+            <div class="matching-person">
+              <h3>👨 Boy's Details</h3>
+              <div class="form-field">
+                <label>Name</label>
+                <input type="text" id="m_boy_name" required />
+              </div>
+              <div class="form-field">
+                <label>Date of Birth</label>
+                <input type="date" id="m_boy_dob" required />
+              </div>
+              <div class="form-field">
+                <label>Time of Birth</label>
+                <input type="time" id="m_boy_tob" required />
+              </div>
+              <div class="form-field">
+                <label>Place of Birth</label>
+                <input type="text" id="m_boy_pob" placeholder="City name" required />
+              </div>
+            </div>
+
+            <div class="matching-divider">💕</div>
+
+            <div class="matching-person">
+              <h3>👩 Girl's Details</h3>
+              <div class="form-field">
+                <label>Name</label>
+                <input type="text" id="m_girl_name" required />
+              </div>
+              <div class="form-field">
+                <label>Date of Birth</label>
+                <input type="date" id="m_girl_dob" required />
+              </div>
+              <div class="form-field">
+                <label>Time of Birth</label>
+                <input type="time" id="m_girl_tob" required />
+              </div>
+              <div class="form-field">
+                <label>Place of Birth</label>
+                <input type="text" id="m_girl_pob" placeholder="City name" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-error" id="matchingError"></div>
+          <button type="submit" class="btn-submit">
+            <span id="matchingSubmitText">Check Compatibility</span>
+            <span id="matchingLoader" class="loader" style="display:none"></span>
+          </button>
+        </form>
+      </div>
+
+      <div id="matchingResults" class="matching-results" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       NUMEROLOGY
+  ══════════════════════════════════════════ -->
+  <section class="section section-alt" id="numerology">
+    <div class="container">
+      <div class="section-header">
+        <div class="ornament">❋ ❋ ❋</div>
+        <h2>Numerology Reading</h2>
+        <p>Discover your life path, destiny, and soul numbers</p>
+      </div>
+
+      <div class="numerology-form-card">
+        <form id="numerologyForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Full Name</label>
+              <input type="text" id="n_name" placeholder="As per birth certificate" required />
+            </div>
+            <div class="form-field">
+              <label>Gender</label>
+              <select id="n_gender" required>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Date of Birth</label>
+              <input type="date" id="n_dob" required />
+            </div>
+          </div>
+          <div class="form-error" id="numerologyError"></div>
+          <button type="submit" class="btn-submit">
+            <span id="numerologySubmitText">Get My Numbers</span>
+            <span id="numerologyLoader" class="loader" style="display:none"></span>
+          </button>
+        </form>
+      </div>
+
+      <div id="numerologyResults" class="numerology-results" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       VEDIC ASTROLOGY INFO
+  ══════════════════════════════════════════ -->
+  <section class="section" id="vedic-astrology">
+    <div class="container">
+      <div class="section-header">
+        <div class="ornament">❋ ❋ ❋</div>
+        <h2>Vedic Astrology (Jyotish)</h2>
+        <p>Ancient wisdom for modern life</p>
+      </div>
+
+      <div class="vedic-grid">
+        <div class="vedic-card">
+          <div class="vedic-icon">🪐</div>
+          <h3>9 Planets (Navagrahas)</h3>
+          <p>Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, and Ketu — each planet governs specific life areas and karmic patterns.</p>
+        </div>
+        <div class="vedic-card">
+          <div class="vedic-icon">🌙</div>
+          <h3>27 Nakshatras</h3>
+          <p>Lunar mansions that reveal your deepest nature, talents, and life purpose based on the Moon's position at birth.</p>
+        </div>
+        <div class="vedic-card">
+          <div class="vedic-icon">📅</div>
+          <h3>Vimshottari Dasha</h3>
+          <p>120-year planetary period system that predicts when each planet's influence will dominate your life events.</p>
+        </div>
+        <div class="vedic-card">
+          <div class="vedic-icon">🏠</div>
+          <h3>12 Houses (Bhavas)</h3>
+          <p>Each house represents a life area — self, wealth, siblings, home, children, health, marriage, transformation, luck, career, gains, and spirituality.</p>
+        </div>
+        <div class="vedic-card">
+          <div class="vedic-icon">♈</div>
+          <h3>12 Zodiac Signs (Rashis)</h3>
+          <p>Sidereal zodiac based on actual star positions, not tropical. Each sign carries unique elemental and modal qualities.</p>
+        </div>
+        <div class="vedic-card">
+          <div class="vedic-icon">🔮</div>
+          <h3>Yogas & Doshas</h3>
+          <p>Special planetary combinations that create auspicious yogas (blessings) or doshas (challenges) in your chart.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-icon">🪔</span>
+            <span class="logo-text">JyotishVeda</span>
+          </div>
+          <p>Ancient Vedic wisdom for the modern seeker</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <a href="#free-kundli">Free Kundli</a>
+            <a href="#daily-horoscope">Daily Horoscope</a>
+            <a href="#kundali-matching">Kundali Matching</a>
+            <a href="#numerology">Numerology</a>
+          </div>
+          <div class="footer-col">
+            <h4>Learn</h4>
+            <a href="#vedic-astrology">Vedic Astrology</a>
+            <a href="#vedic-astrology">Nakshatras</a>
+            <a href="#vedic-astrology">Dasha System</a>
+            <a href="#vedic-astrology">Yogas & Doshas</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="ornament">❋ ❋ ❋</div>
+        <p>For entertainment and self-reflection purposes only. Consult a qualified Jyotishi for important life decisions.</p>
+        <p>&copy; 2026 JyotishVeda. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cities.js"></script>
+  <script src="astro-engine.js"></script>
+  <script src="numerology-engine.js"></script>
+  <script src="horoscope-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
